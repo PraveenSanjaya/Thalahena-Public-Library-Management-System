@@ -39,64 +39,64 @@ const Login = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass" 
-        style={{ width: '100%', maxWidth: '400px', padding: '2.5rem' }}
+        style={{ width: '100%', maxWidth: '540px', padding: '3.25rem' }}
       >
-        <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
-          <div style={{ background: 'var(--primary)', width: '60px', height: '60px', borderRadius: '1rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1rem' }}>
-            <Library size={32} color="white" />
+        <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+          <div style={{ background: 'var(--primary)', width: '76px', height: '76px', borderRadius: '1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.25rem' }}>
+            <Library size={40} color="white" />
           </div>
-          <h1 style={{ fontSize: '1.75rem', fontWeight: 700 }}>Welcome Thalahena Public Library</h1>
-          <p style={{ color: 'var(--text-muted)', marginTop: '0.5rem' }}>Login to your account</p>
+          <h1 style={{ fontSize: '2.35rem', fontWeight: 700, lineHeight: 1.2 }}>Welcome Thalahena Public Library</h1>
+          <p style={{ color: 'var(--text-muted)', marginTop: '0.75rem', fontSize: '1.15rem' }}>Login to your account</p>
         </div>
 
         {error && (
-          <div style={{ background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', padding: '0.75rem', borderRadius: '0.5rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <AlertCircle size={18} />
-            <span style={{ fontSize: '0.875rem' }}>{error}</span>
+          <div style={{ background: 'rgba(239, 68, 68, 0.1)', color: 'var(--danger)', padding: '0.875rem', borderRadius: '0.5rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <AlertCircle size={20} />
+            <span style={{ fontSize: '1rem' }}>{error}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <form onSubmit={handleSubmit(onSubmit)} style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div style={{ position: 'relative' }}>
-            <User style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} size={18} />
+            <User style={{ position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} size={22} />
             <input
               {...register('username', { required: 'Username is required' })}
               type="text"
               placeholder="Username"
               data-testid="login-username"
-              style={{ paddingLeft: '2.75rem' }}
+              style={{ padding: '1rem 1rem 1rem 3.25rem', fontSize: '1.1rem' }}
             />
-            {errors.username && <p style={{ color: 'var(--danger)', fontSize: '0.75rem', marginTop: '0.25rem' }}>{errors.username.message}</p>}
+            {errors.username && <p style={{ color: 'var(--danger)', fontSize: '0.875rem', marginTop: '0.35rem' }}>{errors.username.message}</p>}
           </div>
 
           <div style={{ position: 'relative' }}>
-            <Lock style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} size={18} />
+            <Lock style={{ position: 'absolute', left: '1.1rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} size={22} />
             <input
               {...register('password', { required: 'Password is required' })}
               type="password"
               placeholder="Password"
               data-testid="login-password"
-              style={{ paddingLeft: '2.75rem' }}
+              style={{ padding: '1rem 1rem 1rem 3.25rem', fontSize: '1.1rem' }}
             />
-            {errors.password && <p style={{ color: 'var(--danger)', fontSize: '0.75rem', marginTop: '0.25rem' }}>{errors.password.message}</p>}
+            {errors.password && <p style={{ color: 'var(--danger)', fontSize: '0.875rem', marginTop: '0.35rem' }}>{errors.password.message}</p>}
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span onClick={() => setIsOtpModalOpen(true)} style={{ color: 'var(--primary)', cursor: 'pointer', fontSize: '0.875rem', fontWeight: 500 }}>
+            <span onClick={() => setIsOtpModalOpen(true)} style={{ color: 'var(--primary)', cursor: 'pointer', fontSize: '1.05rem', fontWeight: 500 }}>
               Forgotten password?
             </span>
-            <span style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>
-              Sign up not available
-            </span>
+            <Link to="/register" style={{ color: 'var(--primary)', fontSize: '1.05rem', fontWeight: 500, textDecoration: 'none' }}>
+              Register
+            </Link>
           </div>
 
-          <button type="submit" data-testid="login-submit" className="btn-primary" disabled={loading} style={{ marginTop: '0.5rem' }}>
+          <button type="submit" data-testid="login-submit" className="btn-primary" disabled={loading} style={{ marginTop: '0.5rem', padding: '1rem 1.5rem', fontSize: '1.15rem' }}>
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 
-        <div style={{ marginTop: '2rem', textAlign: 'center' }}>
-          <p style={{ fontStyle: 'italic', color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+        <div style={{ marginTop: '2.25rem', textAlign: 'center' }}>
+          <p style={{ fontStyle: 'italic', color: 'var(--text-muted)', fontSize: '1rem' }}>
             Unlock a world of knowledge — log in to begin your journey.
           </p>
         </div>

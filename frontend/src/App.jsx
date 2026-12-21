@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import ForgotPassword from './pages/ForgotPassword';
 import AccessDenied from './pages/AccessDenied';
 import DashboardLayout from './components/Layout/DashboardLayout';
@@ -17,9 +18,11 @@ import AuthorManagement from './pages/Staff/AuthorManagement';
 import TransactionManagement from './pages/Staff/TransactionManagement';
 import StaffMemberManagement from './pages/Staff/MemberManagement';
 import FineManagement from './pages/Staff/FineManagement';
+import PaymentManagement from './pages/Staff/PaymentManagement';
 import ReservationManagement from './pages/Staff/ReservationManagement';
 import NotificationManagement from './pages/Staff/NotificationManagement';
 import BookHistory from './pages/Member/BookHistory';
+import MemberFines from './pages/Member/MemberFines';
 import Reservations from './pages/Member/Reservations';
 import Feedback from './pages/Member/Feedback';
 import MemberNotifications from './pages/Member/Notifications';
@@ -81,6 +84,7 @@ function App() {
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/access-denied" element={<AccessDenied />} />
         
@@ -144,6 +148,11 @@ function App() {
             <DashboardLayout><FineManagement /></DashboardLayout>
           </ProtectedRoute>
         } />
+        <Route path="/staff/payments" element={
+          <ProtectedRoute allowedRoles={['STAFF', 'ADMIN']}>
+            <DashboardLayout><PaymentManagement /></DashboardLayout>
+          </ProtectedRoute>
+        } />
         <Route path="/staff/reservations" element={
           <ProtectedRoute allowedRoles={['STAFF', 'ADMIN']}>
             <DashboardLayout><ReservationManagement /></DashboardLayout>
@@ -164,6 +173,11 @@ function App() {
         <Route path="/member/history" element={
           <ProtectedRoute allowedRoles={['MEMBER']}>
             <DashboardLayout><BookHistory /></DashboardLayout>
+          </ProtectedRoute>
+        } />
+        <Route path="/member/fines" element={
+          <ProtectedRoute allowedRoles={['MEMBER']}>
+            <DashboardLayout><MemberFines /></DashboardLayout>
           </ProtectedRoute>
         } />
         <Route path="/member/reservations" element={

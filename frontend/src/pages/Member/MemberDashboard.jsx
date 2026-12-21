@@ -2,9 +2,11 @@ import React, { useEffect, useState } from 'react';
 import api from '../../services/api';
 import authService from '../../services/auth.service';
 import { Search, Bookmark, ChevronRight } from 'lucide-react';
+import LibraryInteriorMap from '../../components/LibraryInteriorMap';
 
 const MemberDashboard = () => {
   const [books, setBooks] = useState([]);
+  const [selectedCategoryCode, setSelectedCategoryCode] = useState(null);
   const user = authService.getCurrentUser();
 
   useEffect(() => {
@@ -25,6 +27,10 @@ const MemberDashboard = () => {
     }
   };
 
+  const filteredBooks = selectedCategoryCode
+    ? books.filter((b) => (b.category || '').trim().startsWith(selectedCategoryCode))
+    : books;
+
   return (
     <div>
       <div style={{ marginBottom: '2rem' }}>
@@ -32,8 +38,31 @@ const MemberDashboard = () => {
         <p style={{ color: 'var(--text-muted)' }}>Explore our library collection</p>
       </div>
 
+      {/* Internal Library Map */}
+      <LibraryInteriorMap
+        books={books}
+        selectedCategoryCode={selectedCategoryCode}
+        onSelectCategory={setSelectedCategoryCode}
+      />
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+        <h3 style={{ fontSize: '1.15rem', fontWeight: 700 }}>
+          {selectedCategoryCode ? `Books in DDC ${selectedCategoryCode} (${filteredBooks.length})` : `All Books (${filteredBooks.length})`}
+        </h3>
+        {selectedCategoryCode && (
+          <button
+            type="button"
+            onClick={() => setSelectedCategoryCode(null)}
+            className="btn-secondary"
+            style={{ padding: '0.4rem 0.85rem', fontSize: '0.825rem' }}
+          >
+            Show All Books
+          </button>
+        )}
+      </div>
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem' }}>
-        {books.map((book) => (
+        {filteredBooks.map((book) => (
           <div key={book.id} className="premium-card" style={{ display: 'flex', flexDirection: 'column' }}>
             <div style={{ position: 'relative', height: '180px', background: 'rgba(255,255,255,0.02)', borderRadius: '0.75rem', marginBottom: '1rem', overflow: 'hidden' }}>
               {book.coverImage ? (

@@ -4,6 +4,7 @@ import { Pie } from 'react-chartjs-2';
 import { Users, UserCheck, UserX, Shield, MessageSquare } from 'lucide-react';
 import api from '../../services/api';
 import authService from '../../services/auth.service';
+import LibraryInteriorMap from '../../components/LibraryInteriorMap';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
@@ -109,6 +110,9 @@ const AdminDashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* Internal Library Map */}
+      <LibraryInteriorMap />
 
       {/* Charts Section */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem' }}>

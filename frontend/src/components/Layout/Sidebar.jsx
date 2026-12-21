@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, UserCheck, BookOpen, UserCircle, PenTool, History, BookmarkPlus, MessageSquare, LogOut, Library, Bell, DollarSign, FileText } from 'lucide-react';
+import { LayoutDashboard, Users, UserCheck, BookOpen, UserCircle, PenTool, History, BookmarkPlus, MessageSquare, LogOut, Library, Bell, DollarSign, FileText, CreditCard } from 'lucide-react';
 import authService from '../../services/auth.service';
 
 const Sidebar = () => {
@@ -21,6 +21,7 @@ const Sidebar = () => {
     { name: 'Authors', path: '/staff/authors', icon: <PenTool size={20} /> },
     { name: 'Borrow & Return', path: '/staff/transactions', icon: <History size={20} /> },
     { name: 'Fines', path: '/staff/fines', icon: <DollarSign size={20} /> },
+    { name: 'Payments', path: '/staff/payments', icon: <CreditCard size={20} /> },
     { name: 'Reservations', path: '/staff/reservations', icon: <BookmarkPlus size={20} /> },
     { name: 'Notifications', path: '/staff/notifications', icon: <Bell size={20} /> },
     { name: 'Feedback', path: '/feedback', icon: <MessageSquare size={20} /> },
@@ -30,6 +31,7 @@ const Sidebar = () => {
   const memberLinks = [
     { name: 'Dashboard', path: '/member', icon: <LayoutDashboard size={20} /> },
     { name: 'Book History', path: '/member/history', icon: <History size={20} /> },
+    { name: 'My Fines', path: '/member/fines', icon: <CreditCard size={20} /> },
     { name: 'My Reservations', path: '/member/reservations', icon: <BookmarkPlus size={20} /> },
     { name: 'Notifications', path: '/member/notifications', icon: <Bell size={20} /> },
     { name: 'Feedback', path: '/feedback', icon: <MessageSquare size={20} /> },
