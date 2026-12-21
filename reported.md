@@ -912,13 +912,13 @@ Requirements gathered from client meetings were documented and validated with th
 | Layer | Technology |
 |---|---|
 | **Frontend** | React 18 (Vite), React Router, Axios, Recharts (charts), Tailwind CSS |
-| **Backend** | Spring Boot 3.2.4, Spring Security, Spring Data JPA, Hibernate |
+| **Backend** | Spring Boot 3.5.16, Spring Security, Spring Data JPA, Hibernate |
 | **Database** | MySQL 8.x |
 | **Authentication** | JWT (JSON Web Tokens) via `jjwt` library |
 | **Password Hashing** | BCrypt (Spring Security) |
 | **File Storage** | Local filesystem (`uploads/books/`, `uploads/profiles/`) with UUID naming |
 | **Build Tool** | Maven (backend), npm (frontend) |
-| **Java Version** | Java 17+ |
+| **Java Version** | Java 25 (LTS) |
 
 ---
 
@@ -2094,7 +2094,7 @@ curl -X PUT http://localhost:8081/api/staff/fines/15/pay -H "Authorization: Bear
 
 1. **Complete Digital Transformation:** Successfully replaced the Talahena Public Library's manual, paper-based operations with a comprehensive digital system covering authentication, catalogue management, circulation, fines, reservations, notifications, and reporting.
 
-2. **Full-Stack Implementation:** Delivered a production-ready application using Spring Boot 3.2.4 (backend), React 18 with Vite (frontend), and MySQL (database) — demonstrating proficiency in modern full-stack development.
+2. **Full-Stack Implementation:** Delivered a production-ready application using Spring Boot 3.5.16 (backend), React 18 with Vite (frontend), and MySQL (database) — demonstrating proficiency in modern full-stack development.
 
 3. **Security-First Design:** Implemented JWT authentication, BCrypt password hashing, role-based authorization (`@PreAuthorize`), and SpEL-based IDOR protection — ensuring data security across all user roles.
 
