@@ -12,7 +12,8 @@ A complete Library Management System with Spring Boot backend and React frontend
 - **Responsive Design**: Premium dark-mode UI with glassmorphism.
 
 ## Tech Stack
-- **Backend**: Spring Boot 3.2, Spring Security, JWT, JPA, MySQL, JavaMailSender.
+- **Backend**: Spring Boot 3.5, Spring Security, JWT, JPA, MySQL, JavaMailSender.
+- **Runtime**: Java 25 (LTS).
 - **Frontend**: React 18, Vite, React Router, Axios, Chart.js, Lucide Icons, Framer Motion.
 - **Database**: MySQL.
 
@@ -24,7 +25,7 @@ A complete Library Management System with Spring Boot backend and React frontend
    - Alternatively, the application will automatically create tables and seed users on first run via `CommandLineRunner`.
 
 ### 2. Backend Setup (`/backend`)
-1. Ensure Java 17+ and Maven are installed.
+1. Ensure Java 25 (LTS) and Maven are installed.
 2. Open `src/main/resources/application.properties` and update:
    - `spring.datasource.username` and `spring.datasource.password` for your MySQL.
    - `spring.mail.username` and `spring.mail.password` (use a Gmail App Password) for OTP functionality.
