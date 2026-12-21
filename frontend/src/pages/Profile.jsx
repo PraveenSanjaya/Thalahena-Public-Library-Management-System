@@ -57,6 +57,14 @@ const Profile = () => {
       const response = await api.get('/profile');
       const data = response.data;
       setProfile(data);
+      if (data.profilePicture) {
+        const currentUser = authService.getCurrentUser();
+        if (currentUser) {
+          currentUser.profilePicture = data.profilePicture;
+          localStorage.setItem('user', JSON.stringify(currentUser));
+        }
+        window.dispatchEvent(new CustomEvent('profile-updated', { detail: { profilePicture: data.profilePicture } }));
+      }
       setFormData({
         firstName: data.firstName || '',
         lastName: data.lastName || '',
@@ -180,6 +188,7 @@ const Profile = () => {
         currentUser.profilePicture = newImagePath;
         localStorage.setItem('user', JSON.stringify(currentUser));
       }
+      window.dispatchEvent(new CustomEvent('profile-updated', { detail: { profilePicture: newImagePath } }));
     } catch (err) {
       console.error('Error uploading image:', err);
       triggerNotification('error', 'Failed to upload profile picture.');
