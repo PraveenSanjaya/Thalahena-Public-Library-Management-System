@@ -8,6 +8,11 @@ const login = async (username, password) => {
   return response.data;
 };
 
+const register = async (userData) => {
+  const response = await api.post('/auth/register', userData);
+  return response.data;
+};
+
 const logout = () => {
   localStorage.removeItem('user');
 };
@@ -30,6 +35,7 @@ const getCurrentUser = () => {
 
 const authService = {
   login,
+  register,
   logout,
   requestOtp,
   verifyOtp,
