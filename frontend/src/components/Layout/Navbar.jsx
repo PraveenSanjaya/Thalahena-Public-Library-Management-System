@@ -7,11 +7,50 @@ import { Bell, User, Printer, FileDown, Check, X } from 'lucide-react';
 const Navbar = () => {
   const user = authService.getCurrentUser();
   const navigate = useNavigate();
+  const [profilePicture, setProfilePicture] = useState(user?.profilePicture || '');
+  const [avatarError, setAvatarError] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loadingNotifs, setLoadingNotifs] = useState(false);
   const dropdownRef = useRef(null);
+
+  // Sync profile picture from backend on mount & listen for live updates from Profile page
+  useEffect(() => {
+    let mounted = true;
+    const loadProfileAvatar = async () => {
+      try {
+        const res = await api.get('/profile');
+        const pic = res.data?.profilePicture || '';
+        if (mounted && pic) {
+          setProfilePicture(pic);
+          setAvatarError(false);
+          const stored = authService.getCurrentUser();
+          if (stored && stored.profilePicture !== pic) {
+            stored.profilePicture = pic;
+            localStorage.setItem('user', JSON.stringify(stored));
+          }
+        }
+      } catch {
+        // Ignore if profile endpoint unavailable
+      }
+    };
+    loadProfileAvatar();
+
+    const handleProfileUpdated = (e) => {
+      const updatedPic = e?.detail?.profilePicture ?? authService.getCurrentUser()?.profilePicture ?? '';
+      setProfilePicture(updatedPic);
+      setAvatarError(false);
+    };
+
+    window.addEventListener('profile-updated', handleProfileUpdated);
+    window.addEventListener('storage', handleProfileUpdated);
+    return () => {
+      mounted = false;
+      window.removeEventListener('profile-updated', handleProfileUpdated);
+      window.removeEventListener('storage', handleProfileUpdated);
+    };
+  }, []);
 
   // Fetch notifications on mount and periodically
   useEffect(() => {
@@ -380,10 +419,11 @@ const Navbar = () => {
             <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{user?.role || user?.roles?.[0] || 'Guest'}</p>
           </div>
           <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-            {user?.profilePicture ? (
+            {profilePicture && !avatarError ? (
               <img 
-                src={user.profilePicture.startsWith('http') ? user.profilePicture : `http://localhost:8081${user.profilePicture}`} 
+                src={profilePicture.startsWith('http') ? profilePicture : `http://localhost:8081${profilePicture}`} 
                 alt="Avatar" 
+                onError={() => setAvatarError(true)}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             ) : (
